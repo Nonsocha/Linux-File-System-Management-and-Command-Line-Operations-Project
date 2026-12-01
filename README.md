@@ -25,24 +25,17 @@ The project consists of 20 practical tasks performed using Linux commands in a t
 - Search for files based on names and modification dates.
 
 - Search file contents using grep.
+### Tools and Technologies
 
-
-### Tools              Purpose
-
-Linux             Operating system and command-line environment
-
-Git Bash          Linux-style terminal on Windows
-
-Bash               Command-line shell
-
-GNU Coreutils      File and directory operations
-
-GNU tar             Archiving and extraction
-
-find                File searching
-
-grep                Searching file contents
-
+| Tool | Purpose |
+|---|---|
+| `Linux` | Operating system and command-line environment |
+| `Git Bash` | Linux-style terminal on Windows |
+| `Bash` | Command-line shell |
+| `GNU Coreutils` | File and directory operations |
+| `GNU tar` | Archiving and extraction |
+| `find` | File searching |
+| `grep` | Searching file contents |
 
 ### 2. Project Environment Setup
 
@@ -151,14 +144,11 @@ chmod 644 file_b.txt
 Explanation: The command changes the permissions of file_b.txt.
 
 Permission breakdown:
-
-Permission             Value        Meaning
-
-Owner                    6          Read and write
-
-Group                    4          Read only
-
-Others                   4          Read only
+| Permission | Value | Meaning |
+|---|---:|---|
+| Owner | `6` | Read and write |
+| Group | `4` | Read only |
+| Others | `4` | Read only |
 
 The resulting permission is:
 
@@ -267,20 +257,15 @@ ls -lah
    tar -cvf backup/archive.tar --exclude='./backup' .
 ```
 #### Explanation:
+| Option | Meaning |
+|---|---|
+| `tar` | Archive utility |
+| `-c` | Create a new archive |
+| `-v` | Display files being archived |
+| `-f` | Specify the archive filename |
+| `--exclude` | Exclude a specified directory |
+| `.` | Include the current directory and its contents |
 
-  Option                   Meaning
-
-   tar                     Archive utility
-
-   -c                      Create a new archive
-
-   -v                     Display files being archived
-
-  -f                        Specify the archive filename
-
- --exclude                Exclude a specified directory
-
-.                        Include the current directory's contents
 
 The backup directory is excluded because the archive is being created inside it. This prevents the archive from attempting to include itself.
 
@@ -418,17 +403,13 @@ grep -Rni --include="*.txt" "Hello World" .
 ```
 #### Explanation:
 
-Option       Meaning
-
-grep          Searches text inside files
-
--R            Searches recursively
-
--n           Displays matching line numbers
-
--i           Ignores letter case
-
---include     Restricts the search to specified filenames
+| Option | Meaning |
+|---|---|
+| `grep` | Searches text inside files |
+| `-R` | Searches recursively through directories |
+| `-n` | Displays matching line numbers |
+| `-i` | Ignores letter case |
+| `--include` | Restricts the search to specified filenames |
 
 
 "Hello World"     Text being searched
