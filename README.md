@@ -66,7 +66,7 @@ mkdir creates a new directory.
 ```
 cd changes the current working directory.
 
-![advanced](./Capture.PNG)
+![advanced](./image/Capture.PNG)
 
 
 ### Step 3: Create Two Files and Display Detailed Information
@@ -74,7 +74,7 @@ cd changes the current working directory.
 touch file_a.txt file_b.txt
 ls -l
 
-![touch](./touch.PNG)
+![touch](./image/touch.PNG)
 Explanation:
 
 - touch creates empty files.
@@ -96,8 +96,48 @@ Verify the link:
 
 ls -l
 
-![sym](./link.PNG)
+![sym](./image/link.PNG)
 
+Errors:
+
+```
+-rw-r--r-- 1 WILLIAMS 197121    0 Oct 30 21:03 shortcut.txt
+```
+
+in my git bash it couldn't create because i was 
+
+You were using Git Bash on Windows 10, not a native Linux environment.
+
+i discovered: Git ad core.symlinks=false in your repository.
+
+Git Bash's ln -s command produced regular files instead of symbolic links.
+
+Windows supports symbolic links, but its creation can depend on permissions and configuration.
+
+One important distinction: core.symlinks=false affects how Git checks out symbolic links. It does not directly disable the ln -s command.
+
+
+
+#### How did we fix it?
+
+We stopped using Git Bash's ln -s temporarily and used Windows CMD's native command:
+
+
+
+Ran:  
+```
+mklink shortcut.txt file1.txt
+```
+window returned:
+```
+symbolic link created for shortcut.txt <<===>> file1.txt
+```
+
+
+Then dir confirmed:
+```
+<SYMLINK> shortcut.txt [file1.txt]
+```
 #### Step 5: Change File Permissions
 
 chmod 644 file_b.txt
@@ -126,7 +166,7 @@ The resulting permission is:
 
 The owner can read and modify the file, while other users can only read it.
 
-![permisssion](./permission.PNG)
+![permisssion](./image/permission.PNG)
 
 
 ### Step 6: Create a Nested Directory and Copy Both Files
@@ -145,7 +185,7 @@ Verify:
 
 ls -l nested_directory
 
-![nested](./nested.PNG)
+![nested](./image/nested.PNG)
 
 
 ### Create a File and Write Text into It
@@ -158,7 +198,7 @@ ls -l nested_directory
 ```
 echo "Hello World" > secret.txt
 ```
-![capture](./secret.PNG)
+![capture](./image/secret.PNG)
 
 #### Explanation:
 
@@ -200,7 +240,7 @@ touch .hidden_file
 #### Explanation: 
 In Linux, filenames beginning with a dot (.) are hidden by default.
 
-![hidden](./hiddenfile.PNG)
+![hidden](./image/hiddenfile.PNG)
 
 #### Step 10: Display All Files, Including Hidden Files
 ```
@@ -214,7 +254,7 @@ ls -lah
 
 - -h displays human-readable file sizes such as KB and MB.
   
-![hidden](./hiddenfile.PNG)
+![hidden](./image/hiddenfile.PNG)
 
 ### Step 11: Create a Backup Directory and Archive the Project
 
@@ -246,6 +286,7 @@ The backup directory is excluded because the archive is being created inside it.
 
 The archive includes hidden files because the command archives . rather than using a wildcard such as *.
 
+![backup](./image/backup.PNG)
 #### Step 12: Extract the Archive
 
 - Create a restore directory:
@@ -271,6 +312,8 @@ Verify the extracted contents:
 ``
 ls -lah restore
 ``
+
+![restore](/image/restore.PNG)
 ### Step 13: Create a File and a Hard Link
 ```
 touch temp.txt
@@ -289,7 +332,7 @@ Verify:
 ls -li temp.txt hard_link_to_temp
 ```
 Both files should display the same inode number.
-![restre](./hardlink.PNG)
+![restre](./image/hardlink.PNG)
 
 
 ### Step 14: Find All .txt Files
@@ -309,6 +352,7 @@ find . -type f -name "*.txt"
 
 The command searches the current directory and all its subdirectories.
 
+![file](./image/find%20files.PNG)
 ### Step 15: Delete the Backup and Text Files in the Restore Directory
 
 ```
@@ -349,7 +393,7 @@ Verify:
 ls -l
 ```
 
-![symbolic](./symboliclink.PNG)
+![symbolic](./image/symboliclink.PNG)
 
 ### Task 17: Find Files Modified Within the Last Seven Days
 
@@ -365,7 +409,7 @@ find searches recursively.
 - -mtime -7 selects files modified less than seven 24-hour periods ago.
 
 - -print displays their paths.
-![Modified](./Modified.PNG)
+![Modified](./image/Modified.PNG)
 
 ### Step 18: Search for "Hello World" in All .txt Files
 
@@ -393,7 +437,7 @@ grep          Searches text inside files
 
 This command searches all matching .txt files in the project and its subdirectories.
 
-![modified](./Modified.PNG)
+![modified](./image/Hello.PNG)
 
 #### Task 19: Rename secret.txt to hidden_secret.txt
 The instruction says to rename the file without changing directories.
