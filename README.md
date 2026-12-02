@@ -89,7 +89,7 @@ Verify the link:
 
 ls -l
 
-![sym](./image/link.PNG)
+![sym](./image/symboliclink.PNG)
 
 Errors:
 
