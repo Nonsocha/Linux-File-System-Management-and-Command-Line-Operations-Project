@@ -91,46 +91,63 @@ ls -l
 
 ![sym](./image/symboliclink.PNG)
 
-Errors:
+Errors And Resolution:
+
+I attempte to create a symbilic link ingit bash using 
 
 ```
--rw-r--r-- 1 WILLIAMS 197121    0 Oct 30 21:03 shortcut.txt
+   ln -s file_a.txt link_to_file_a
+```
+git bash created the regular link instead of the symbolic link.
+
+#### What Caused the Problem
+- Git Bash was not successfully creating native Windows symbolic links.
+- Windows symbolic-link support needed to be configured.
+- Git's core.symlinks setting was initially not enabled.
+- PowerShell's New-Item created a symbolic link but resolved the relative target into an absolute Windows path.
+
+### How was it fixed?
+ Enable Windows Developer Mode.
+
+Enabled Developer Mode in Windows settings.
+
+Configure Git.
+
+```
+  git config --global core.symlinks true
+ ```
+
+ Navigate to the project directory in PowerShell. 
+
+```
+cd C:\Users\WILLIAMS\Desktop\Linux-File-System-Management-and-Command-Line-Operations-Project
 ```
 
-in my git bash it couldn't create because i was 
+ Remove the incorrectly created regular file.
 
-You were using Git Bash on Windows 10, not a native Linux environment.
+   ```
+   Remove-Item link_to_file_a
+   ```
 
-i discovered: Git ad core.symlinks=false in your repository.
+Create the symbolic link using PowerShell.
+    
+    ```
+     New-Item -ItemType SymbolicLink -Path "link_to_file_a" -Target ".\file_a.txt"
+    ```
+ 
+ Verify the symbolic link.
+ 
+     ```  
+       Get-Item link_to_file_a | Format-List Name,LinkType,Target
+     ```
 
-Git Bash's ln -s command produced regular files instead of symbolic links.
+Ran this to confirm
+ 
+ ```
+   LinkType : SymbolicLink
 
-Windows supports symbolic links, but its creation can depend on permissions and configuration.
-
-One important distinction: core.symlinks=false affects how Git checks out symbolic links. It does not directly disable the ln -s command.
-
-
-
-#### How did we fix it?
-
-We stopped using Git Bash's ln -s temporarily and used Windows CMD's native command:
-
-
-
-Ran:  
-```
-mklink shortcut.txt file1.txt
-```
-window returned:
-```
-symbolic link created for shortcut.txt <<===>> file1.txt
 ```
 
-
-Then dir confirmed:
-```
-<SYMLINK> shortcut.txt [file1.txt]
-```
 #### Step 5: Change File Permissions
 
 chmod 644 file_b.txt
